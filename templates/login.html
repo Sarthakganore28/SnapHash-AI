@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Modern Authentication System</title>
+        <script src="https://cdn.babylonjs.com/babylon.js"></script>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles-login.css') }}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="{{ url_for('static', filename='script-login.js') }}" defer></script>
+
+    </head>
+    <body>
+        <canvas id="renderCanvas"></canvas>
+        <div class="container">
+            <div class="auth-box" id="authBox">
+                <div class="tabs">
+                    <button class="tab-btn active" id="loginTab">Sign In</button>
+                    <button class="tab-btn" id="signupTab">Sign Up</button>
+                </div>
+                
+                <div class="logo-container">
+                    <img src="{{ url_for('static', filename='logo.png') }}" alt="SnapHash Logo" class="logo">
+                    <p class="tagline">Secure Access Platform</p>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="form active">
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <i class="fas fa-eye-slash toggle-password"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="error-message" id="loginError"></div>
+                    
+                    <button type="submit" class="btn">
+                        <span class="btn-text">Sign In</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                    
+                    <div class="form-footer">
+                        <a href="/forgot-password" class="forgot-password">Forgot Password?</a>
+                    </div>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signupForm" class="form">
+                    <div class="input-group">
+                        <label for="fullName">Full Name</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupEmail">Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signupPassword" placeholder="Create a password" required>
+                            <i class="fas fa-eye-slash toggle-password"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                            <i class="fas fa-eye-slash toggle-password"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="password-strength">
+                        <div class="strength-meter">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <div class="strength-text" id="strengthText">Password strength</div>
+                    </div>
+                    
+                    <div class="error-message" id="signupError"></div>
+                    
+                    <button type="submit" class="btn">
+                        <span class="btn-text">Create Account</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </form>
+                
+                <!-- Success Message -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Success!</h3>
+                    <p id="successText"></p>
+                    <button class="btn" id="successButton">Continue</button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

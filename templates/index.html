@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <title>SnapHash - AI-Powered Hashtags & Captions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SnapHash AI</div>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#demo">Try It</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="/history"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="#" id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="hero">
+            <h1>AI-Powered Hashtags & Captions for Your Social Media Engagement</h1>
+            <p>Boost your Instagram presence with our cutting-edge AI technology</p>
+            <a href="#demo" class="btn-primary">Get Started</a>
+        </section>
+
+        <section id="features">
+            <h2>Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-hashtag"></i>
+                    <h3>Smart Hashtag Generation</h3>
+                    <p>Our AI analyzes your image to suggest trending and relevant hashtags</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-comment-alt"></i>
+                    <h3>Engaging Captions</h3>
+                    <p>Generate witty and engaging captions tailored to your image content</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Engagement Insights</h3>
+                    <p>Get real-time analytics on your post's performance and reach</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-magic"></i>
+                    <h3>Simple User Interface</h3>
+                    <p>Experience Our Easy to Explore User Interface</p>
+                </div>
+        </section>
+        
+        <section id="demo">
+            <h2>Try It Now</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="upload-container">
+                    <input type="file" id="imageUpload" name="image" accept="image/*" required>
+                    <label for="imageUpload" class="upload-btn">Upload Image</label>
+                </div>
+                <div>
+                    <div id="result" class="container-flex">
+                        <div class="output-box">
+                            <div class="image-upload">
+                                <img id="uploadedImage" src="{{ url_for('static', filename='placeholder.svg') }}" alt="Upload Your Image">
+                                <p id="uploadMessage">Upload your image</p>
+                            </div>
+                            <div class="generated-content">
+                                <h3>Generated Caption:</h3>
+                                <div class="copy-box">
+                                <p id="caption"></p>
+                                    <button class="copy-btn" data-target="caption">Copy</button>
+                                </div>
+                                <h3>Suggested Hashtags:</h3>
+                                <div class="copy-box">
+                                    <p id="hashtags"></p>
+                                    <button class="copy-btn" data-target="hashtags">Copy</button>
+                                </div>
+                        </div>
+                </div>
+                <button type="submit" class="btn-primary">Generate Caption & Hashtags</button>
+            </form>
+        </section>
+        
+        <section id="kpi">
+            <div class="kpi-card">
+                <h3>1M+</h3>
+                <p>Active Users</p>
+            </div>
+            <div class="kpi-card">
+                <h3>500%</h3>
+                <p>Engagement Boost</p>
+            </div>
+            <div class="kpi-card">
+                <h3>10B+</h3>
+                <p>Hashtags Generated</p>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <h2>What Our Users Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <img src="{{ url_for('static', filename='yasha.jpg') }}" alt="User 1">
+                    <p>SnapHash revolutionized my Instagram strategy. My engagement skyrocketed!</p>
+                    <h4>- Yashashree Umre, Influencer</h4>
+                </div>
+                <div class="testimonial-card">
+                    <img src="{{ url_for('static', filename='sak.jpg') }}" alt="User 2" width="300">
+                    <p>The AI-generated captions are spot-on and save me so much time!</p>
+                    <h4>- Saket Gokhale, Fitness Influencer</h4>
+                </div>
+                <div class="testimonial-card">
+                    <img src="{{ url_for('static', filename='prag.jpg') }}" alt="User 3">
+                    <p>I've seen a 300% increase in followers since using SnapHash. It's a game-changer!</p>
+                    <h4>- Prajkta Mali, Actress</h4>
+                </div>
+        </section>
+    </main>
+    
+    <section id="instagram-algorithm" class="text-primary">
+        <header>
+            <h1 class="ABC">The Instagram Algorithm: A Comprehensive Guide to Growing Your Reach</h1>
+        </header>
+        <article>
+            <section>
+                <p class="DE">Instagram's algorithm has evolved significantly over the years, becoming more complex and smarter in determining which content to display in users' feeds. Understanding how it works is crucial for optimizing your posts and boosting your chances of going viral. This guide will break down how Instagram's algorithm works, the importance of captions and hashtags, the best times to post, and other strategies you can use to maximize engagement and visibility.</p>
+            </section>
+            <section>
+                <h2 class="ABC">How Instagram's Algorithm Works</h2>
+                <p class="DE"><strong>Engagement:</strong> Instagram values engagement highly. If your posts generate likes, comments, shares, saves, and views, Instagram's algorithm will consider that post to be interesting and relevant to others.</p>
+                <p class="DE"><strong>Recency:</strong> Newer posts are prioritized, but engagement also plays a key role.</p>
+                <p class="DE"><strong>Relevance:</strong> Instagram predicts what content you'll engage with based on past interactions.</p>
+                <p class="DE"><strong>Relationships:</strong> Content from accounts you frequently interact with is shown more often.</p>
+            </section>
+            <section>
+                <h2 class="ABC">Optimizing Captions for Engagement</h2>
+                <p class="DE"><strong>Be Relatable:</strong> Share personal stories or thoughts your audience can connect with.</p>
+                <p class="DE"><strong>Include Calls to Action (CTAs):</strong> Encourage users to engage with phrases like "Comment below" or "Tag a friend."</p>
+                <p class="DE"><strong>Use Questions:</strong> Asking questions in captions can increase interaction.</p>
+                <p class="DE"><strong>Long-Form Captions:</strong> Longer captions encourage users to spend more time on your post.</p>
+            </section>
+            <section>
+                <h2 class="ABC">Hashtags: The Key to Discoverability</h2>
+                <p class="DE">Hashtags are a powerful tool to help new users discover your content. When used correctly, they can broaden your reach, getting your posts in front of more people who are interested in your niche.</p>
+                <p class="DE"><strong>Hashtag Research:</strong> Use a mix of popular, niche, and branded hashtags.</p>
+                <p class="DE"><strong>Hashtag Quantity:</strong> Use between 7-15 hashtags for optimal reach.</p>
+                <p class="DE"><strong>Location-Based Hashtags:</strong> Useful for targeting specific regions.</p>
+                <p class="DE"><strong>Trending Hashtags:</strong> Participate in relevant trends for visibility.</p>
+            </section>
+            <section>
+                <h2 class="ABC">Finding the Best Time to Post</h2>
+                <p class="DE"><strong>General Best Times:</strong> Morning and late evening are typically the best times.</p>
+                <p class="DE"><strong>Utilize Insights:</strong> Check Instagram analytics for follower activity.</p>
+                <p class="DE"><strong>Time Zone Considerations:</strong> Post according to your target audience's time zone.</p>
+            </section>
+            <section>
+                <h2 class="ABC">Other Instagram Growth Tips</h2>
+                <p class="DE"><strong>Consistency is Key:</strong> Post at least 3-4 times a week.</p>
+                <p class="DE"><strong>Engage with Your Community:</strong> Reply to comments and interact with other users.</p>
+                <p class="DE"><strong>Leverage Instagram Reels:</strong> Instagram promotes Reels more heavily.</p>
+                <p class="DE"><strong>Collaborate and Tag:</strong> Partner with influencers or other brands for mutual promotion.</p>
+                <p class="DE"><strong>Post High-Quality Content:</strong> Ensure your images and videos are visually appealing.</p>
+            </section>
+        </article>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SnapHash</h3>
+                <p>AI-powered social media tool for maximum engagement</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#demo">Try It</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#instagram-algorithm">Instagram Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="{{ url_for('privacy_policy') }}">Privacy Policy</a></li>
+                    <li><a href="{{ url_for('terms_and_conditions') }}">Terms and Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Owner Connect</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/rupesh.18x?igsh=c2h3ZXljMzZqdmlh"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/rupesh-mahire-930b7734b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+                </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SnapHash. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

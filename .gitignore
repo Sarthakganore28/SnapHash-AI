@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+
+instance/
+static/uploads/
+
+*.log
+
+.vscode/
+templates/.vscode/
+
+.cursorrules
+TODO.md
+.env

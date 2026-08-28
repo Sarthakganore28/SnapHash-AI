@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My History - SnapHash</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0a0a; color: #fff; font-family: "Roboto", "Poppins", sans-serif; }
+        header { background: rgba(10, 10, 20, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); width: 100%; z-index: 1000; position: sticky; top: 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; max-width: 1400px; margin: 0 auto; }
+        .logo { font-family: "Orbitron", sans-serif; font-size: 30px; font-weight: 700; color: #00a8ff; text-shadow: 0 0 10px rgba(0, 168, 255, 0.5); }
+        nav ul { display: flex; list-style: none; align-items: center; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { color: #fff; text-decoration: none; font-weight: 500; }
+        nav ul li a:hover { color: #00a8ff; }
+        nav ul li a i { margin-right: 5px; }
+        .logout-btn { background: linear-gradient(45deg, #ff4757, #ff6b81) !important; color: white !important; padding: 8px 16px !important; border-radius: 25px !important; font-weight: 600 !important; border: none !important; text-decoration: none !important; }
+        .history-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; min-height: 60vh; }
+        .history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
+        .history-header h1 { font-family: "Orbitron", sans-serif; font-size: 2rem; background: linear-gradient(45deg, #00a8ff, #9c27b0); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .history-card { background: rgba(15, 15, 30, 0.6); border-radius: 15px; padding: 25px; margin-bottom: 20px; border: 1px solid rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); display: flex; gap: 25px; flex-wrap: wrap; transition: all 0.3s ease; }
+        .history-card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0, 168, 255, 0.2); }
+        .history-card .image-preview { flex: 0 0 180px; height: 150px; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.3); }
+        .history-card .image-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .history-card .image-preview .no-image { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #555; font-size: 13px; }
+        .history-card .card-content { flex: 1; min-width: 250px; }
+        .history-card .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+        .history-card .date { color: #b3b3b3; font-size: 0.85rem; }
+        .history-card .date i { margin-right: 5px; color: #00a8ff; }
+        .history-card .image-name { color: #00a8ff; font-weight: bold; font-size: 0.9rem; }
+        .history-card .caption-text { color: #ffffff; margin-bottom: 10px; line-height: 1.6; }
+        .history-card .caption-text strong { color: #b3b3b3; }
+        .history-card .hashtags-text { color: #00ffcc; font-size: 0.9rem; }
+        .history-card .hashtags-text strong { color: #b3b3b3; }
+        .no-history { text-align: center; padding: 80px 20px; color: #b3b3b3; }
+        .no-history i { font-size: 4rem; margin-bottom: 20px; color: #00a8ff; }
+        .no-history h2 { font-size: 1.5rem; margin-bottom: 10px; color: #fff; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; color: #b3b3b3; text-decoration: none; padding: 10px 20px; border-radius: 8px; background: rgba(255,255,255,0.05); transition: all 0.3s ease; }
+        .back-btn:hover { color: #00a8ff; background: rgba(255,255,255,0.1); }
+        .loading { text-align: center; padding: 60px; color: #b3b3b3; }
+        .loading .spinner { width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.1); border-top-color: #00a8ff; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .btn-primary { display: inline-block; background: linear-gradient(45deg, #00a8ff, #9c27b0); color: #fff; padding: 12px 24px; border-radius: 30px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; box-shadow: 0 0 10px rgba(0, 168, 255, 0.5); }
+        main { min-height: 100vh; background: #0a0a0a; padding-bottom: 40px; }
+        .result-count { color: #b3b3b3; font-size: 14px; }
+        @media (max-width: 768px) { .history-card { flex-direction: column; } .history-card .image-preview { flex: none; width: 100%; height: 200px; } nav { flex-direction: column; } nav ul { margin-top: 20px; flex-wrap: wrap; justify-content: center; } nav ul li { margin: 0 10px 10px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SnapHash AI</div>
+            <ul>
+                <li><a href="/home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <div class="history-container">
+            <div class="history-header">
+                <a href="/home" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                <h1><i class="fas fa-history"></i> My Generation History</h1>
+                <span class="result-count" id="resultCount"></span>
+            </div>
+            <div id="historyList" class="historyList">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading your history...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function() {
+            const historyList = document.getElementById("historyList");
+            const resultCount = document.getElementById("resultCount");
+            async function loadHistory() {
+                try {
+                    const response = await fetch("/api/history", { credentials: "same-origin" });
+                    if (response.status === 401 || response.redirected) {
+                        window.location.href = "/";
+                        return;
+                    }
+                    const data = await response.json();
+                    const allHistory = data.history || [];
+                    renderHistory(allHistory);
+                } catch (error) {
+                    historyList.innerHTML = '<div class="no-history"><i class="fas fa-exclamation-triangle" style="color: #ff6b6b;"></i><h2>Failed to Load History</h2><p>Please make sure you are logged in and try again.</p><a href="/" class="btn-primary" style="display: inline-block; margin-top: 20px;">Go to Login</a></div>';
+                    console.error("History error:", error);
+                }
+            }
+            function renderHistory(records) {
+                if (records.length === 0) {
+                    historyList.innerHTML = '<div class="no-history"><i class="fas fa-history"></i><h2>No History Yet</h2><p>You have not generated any captions yet. Head to the home page to try it!</p><a href="/home" class="btn-primary" style="display: inline-block; margin-top: 20px;">Go to Home</a></div>';
+                    resultCount.textContent = "";
+                    return;
+                }
+                resultCount.textContent = records.length + " record" + (records.length > 1 ? "s" : "");
+                historyList.innerHTML = records.map(function(item) {
+                    var imgSrc = item.image_path ? "/static/" + item.image_path.replace(/\\/g, "/") : null;
+                    var imgHtml = imgSrc ? '<img src="' + imgSrc + '" alt="' + item.image_name + '" style="width:100%;height:100%;object-fit:cover;">' : '<div class="no-image"><i class="fas fa-image"></i></div>';
+                    return '<div class="history-card"><div class="image-preview">' + imgHtml + '</div><div class="card-content"><div class="card-meta"><span class="date"><i class="far fa-calendar-alt"></i> ' + (item.created_at || "Unknown date") + '</span><span class="image-name"><i class="fas fa-image"></i> ' + (item.image_name || "Image") + '</span></div><div class="caption-text"><strong>Caption:</strong> ' + item.caption + '</div><div class="hashtags-text"><strong>Hashtags:</strong> ' + item.hashtags + '</div></div>';
+                }).join("");
+            }
+            var logoutBtn = document.getElementById("logoutBtn");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", async function(e) {
+                    e.preventDefault();
+                    try {
+                        var res = await fetch("/api/logout", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin" });
+                        if (res.ok) { window.location.href = "/"; } else { alert("Logout failed"); }
+                    } catch (err) { console.error("Logout error:", err); }
+                });
+            }
+            await loadHistory();
+        });
+    </script>
+</body>
+</html>
